@@ -1,0 +1,7 @@
+[browser]
+# Don't phone home with usage statistics.
+gatherUsageStats = false
+
+[server]
+# Don't auto-rerun the app when source files change (it's a tool, not a dev loop).
+runOnSave = false

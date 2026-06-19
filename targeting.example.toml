@@ -1,0 +1,44 @@
+# RFPeer targeting config (example template)
+#
+# Copy this file to `targeting.toml` and customize it for your business.
+# `targeting.toml` is gitignored, so your real search terms stay private.
+#
+# Two things live here:
+#   [keywords]          - the terms each scraper searches for
+#   [[priority_programs]] - a hand-curated table appended to every report
+
+# ── Search keywords ──────────────────────────────────────────────────────────
+# Each source searches public portals for these terms. Tune them to your domain.
+[keywords]
+grants_gov = ["software development", "data analytics", "cloud services", "information technology", "web application", "system modernization"]
+nsf_awards = ["data science", "machine learning", "computing", "software systems", "information systems", "analytics"]
+sam_gov    = ["software development", "data analytics", "information technology", "cloud services", "system integration"]
+sbir_gov   = ["data", "analytics", "software", "computing", "information", "artificial intelligence", "machine learning", "cyber", "technology", "systems"]
+solr       = ["software development", "data analytics", "web development", "IT services", "information technology", "cloud services", "system integration", "database", "application development", "technical services"]
+socrata    = ["contract", "procurement", "bid", "rfp", "rfq", "solicitation", "vendor"]
+
+# CKAN portals use four lists: two search queries and two title/content filters.
+[keywords.ckan]
+procurement_searches       = ["rfp tender solicitation", "bid procurement", "grants funding"]
+intel_searches             = ["software development services", "data analytics platform", "cloud infrastructure services"]
+procurement_title_keywords = ["rfp", "rfq", "rfi", "reo", "tender", "solicitation", "request for proposal", "request for quotation", "request for information", "invitation to bid", "expression of interest", "eoi", "standing offer", "supply arrangement"]
+intel_content_keywords     = ["software", "data platform", "analytics", "machine learning", "cloud", "application", "database", "api", "integration", "open data", "dashboard", "automation"]
+
+# ── Priority programs ────────────────────────────────────────────────────────
+# A manually maintained shortlist of programs to watch that the scrapers may not
+# surface. These rows are rendered as a table at the bottom of every report.
+[[priority_programs]]
+program = "[Example Federal Grant](https://example.gov/grants/example)"
+agency = "Example Agency"
+award_range = "$100K-$1M"
+deadline = "Rolling"
+eligibility = "Small business / partner"
+fit = "Generic technology and data services"
+
+[[priority_programs]]
+program = "[Example SBIR/STTR](https://www.sbir.gov/)"
+agency = "Various"
+award_range = "Phase I ~$200K"
+deadline = "Per solicitation"
+eligibility = "Small business"
+fit = "Applied R&D in your domain"

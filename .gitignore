@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment
+.env
+.venv/
+.python-version
+
+# User profile (copy from profile.example.md)
+profile.md
+
+# User targeting config: keywords + priority programs (copy from targeting.example.toml)
+targeting.toml
+
+# Runtime output
+intake/
+output/
+*.log
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Tool caches
+.pytest_cache/
+.claude/
+docs/
+.vscode/
